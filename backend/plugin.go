@@ -40,6 +40,9 @@ func (p *checklistPlugin) Init(ctx *plugin.Context) error {
 	ctx.Route("PATCH", "/tasks/:taskId/checklists/:checklistId/items/:itemId", p.updateItem)
 	ctx.Route("DELETE", "/tasks/:taskId/checklists/:checklistId/items/:itemId", p.deleteItem)
 
+	// Automation action
+	p.registerAutomationNodes(ctx)
+
 	return nil
 }
 
