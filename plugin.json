@@ -111,6 +111,22 @@
       }
     ]
   },
+  "automation": {
+    "actions": [
+      {
+        "type": "checklist.add_checklist",
+        "label": "Checklist: Add Checklist",
+        "configSchema": {
+          "type": "object",
+          "required": ["title"],
+          "properties": {
+            "title": { "type": "string", "title": "Checklist title" },
+            "items": { "type": "string", "title": "Items (one per line)", "format": "textarea" }
+          }
+        }
+      }
+    ]
+  },
   "mcp": {
     "remoteEntryUrl": "/plugins-mcp/com.paca.checklist/mcp.js",
     "toolContextHooks": ["get_task"]

@@ -74,6 +74,26 @@ The caller must be an authenticated member of the project.
 
 ---
 
+## Automation Action
+
+The plugin contributes one action node to the automation canvas.
+
+| Type | Label | Config |
+|------|-------|--------|
+| `checklist.add_checklist` | Checklist: Add Checklist | `title` (required), `items` (text, one item per line) |
+
+It adds a checklist with those items to the action's task. Blank lines are dropped and a leading list marker (`- `, `* `, `[ ] `, `1. `) is removed, so a list pasted from a document works as is. At most 100 items.
+
+The action is idempotent per task and title: a task that already has a checklist with that title is left alone. That makes it safe to retry, and it is what makes a recurring routine work:
+
+1. A cron trigger with a target task (the routine's parent).
+2. `create_task` with a per-run title, e.g. `Closing {{event.scheduled_date}}`.
+3. `checklist.add_checklist` with target **children**.
+
+Each run visits every child of the parent and adds the checklist only where it is missing, which is the task just created. A consequence to know about: if someone deletes the whole checklist from an older child, the next run adds it back.
+
+---
+
 ## Database Schema
 
 Tables live in the `plugin_data_com_paca_checklist` schema and are created by `backend/migrations/0001_create_task_checklists.sql`.
